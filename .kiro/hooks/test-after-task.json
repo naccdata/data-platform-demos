@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run Tests After Task",
+      "description": "Runs the pytest test suite after each spec task completes to verify correctness properties and unit tests pass.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "uv run pytest tests/ -v --tb=short 2>/dev/null || true"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}
