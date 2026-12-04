@@ -15,6 +15,8 @@ If you run into a problem with the demo, please see the [Issues page](https://gi
 These demos are meant to provide examples for people who are familiar with developing software.
 
 If you are looking for solutions that run on the command-line, it is possible to use the [Flywheel CLI tool](https://docs.flywheel.io/CLI/) for uploading and downloading data.
+After the Flywheel instance is upgraded to version 23.0, the `fw` command must be version 23.0.0 or later to sign in, and `fw` is being gradually replaced by `flyw`.
+See the [CLI uploader demo](demo/fwcli/README.md) for details.
 There are some tasks (pulling participant identifiers and file upload errors) that cannot be done with the CLI, but are supported by the ADRC portals.
 Otherwise, the code here could be adapted to use in Jupyter notebooks or command line scripts.
 
