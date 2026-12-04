@@ -6,6 +6,11 @@ You can use the CLI as a command, but this shows how the CLI could be used in a 
 > This demo uses a Linux Docker container running on an x86 platform in order to use the Classic Flywheel CLI.
 > The project has been tested on both Apple silicon and Intel Macs.
 
+> **Flywheel upgrade and the `fw` command:** After the Flywheel instance is upgraded to version 23.0, you will need version 23.0.0 or later of the `fw` command to sign in; earlier versions will no longer work.
+> The `fw` command is being gradually replaced by `flyw`.
+> This demo's Docker image installs `fw` 23.0.0, so rebuild the image (step 1 below) rather than reusing an image built earlier.
+> If you use `fw` outside this demo, upgrade it before the instance is upgraded.
+
 You will need [Docker](https://www.docker.com) installed to be able to run this demo.
 
 ## Configuration
@@ -44,6 +49,19 @@ Follow the steps in the [top-level README](../../README.md#setting-up-demo-envir
    ```bash
    docker run --platform linux/amd64 --volume ./data:/wd --env-file .env --env ADCID=42 naccdata/cli-uploader
    ```
+
+## Using an earlier version of the `fw` command
+
+The image installs `fw` 23.0.0 by default.
+Versions earlier than 23.0.0 cannot sign in to a site running Flywheel 23.0 or later.
+If your Flywheel site has not yet been upgraded to 23.0 and you need an earlier `fw`, set the `FW_CLI_VERSION` build argument when building the image:
+
+```bash
+docker build -f demo/fwcli/Dockerfile --platform linux/amd64 --build-arg FW_CLI_VERSION=18.1.2 -t naccdata/cli-uploader .
+```
+
+`18.1.2` is the version this demo used before the upgrade.
+Switch back to the default (omit the build argument) once the site is upgraded, because the earlier version will no longer work after that.
 
 Note this uploads the file `data/form-data-dummyv1.csv`.
 The argument `--volume ./data:/wd` indicates to Docker that you want `/wd` within the container to reference the `data` directory.

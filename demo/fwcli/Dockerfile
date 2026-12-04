@@ -30,7 +30,8 @@ COPY demo/fwcli/pipeline_lookup.py ./demo/fwcli/pipeline_lookup.py
 COPY demo/fwcli/entrypoint.sh .
 
 # Install Flywheel CLI
-RUN curl -o fw.zip https://storage.googleapis.com/flywheel-dist/cli/18.1.2/fw-linux_amd64-18.1.2.zip \
+ARG FW_CLI_VERSION=23.0.0
+RUN curl -o fw.zip "https://storage.googleapis.com/flywheel-dist/cli/${FW_CLI_VERSION}/fw-linux_amd64-${FW_CLI_VERSION}.zip" \
  && unzip fw.zip \
  && mv linux_amd64 bin/fw-cli \
  && chmod +x entrypoint.sh
