@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint & Type Check After Task",
+      "description": "Runs ruff linting and mypy type checking after each spec task completes to catch style and type issues early.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "uv run ruff check demo/ && uv run mypy demo/ --ignore-missing-imports"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

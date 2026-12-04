@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Ruff Format Check on Save",
+      "description": "Reminds the agent to check ruff formatting when a Python file in demo/ or tests/ is edited.",
+      "trigger": "PostFileSave",
+      "matcher": "(demo/.*[^/]*\\.py$|tests/.*[^/]*\\.py$)",
+      "action": {
+        "type": "agent",
+        "prompt": "A Python file was edited. After you finish your current set of changes, run `uv run ruff format demo/ tests/` to ensure formatting is consistent. Only do this once when all edits are complete, not after every individual file save."
+      },
+      "enabled": true
+    }
+  ]
+}
