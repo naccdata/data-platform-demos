@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Demonstration code for working with the NACC Data Platform"
 requires-python = ">=3.12"
 dependencies = [
-    "flywheel-sdk>=22,<23.1",
+    "flywheel-sdk>=22,<23.2",
     "keyring>=25.0.0",
     "nacc-common@ https://github.com/naccdata/flywheel-gear-extensions/releases/download/nacc-common%2Fv3.1.0/nacc_common-3.1.0-py3-none-any.whl",
     "python-dotenv>=1.0.0",
